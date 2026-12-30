@@ -19,6 +19,6 @@ First version prepared for the public. The checks and limits are those of the la
 
 **Known problems**
 
-- The full test suite has only run on Windows x64. Native Linux is untested.
+- Linux has only been tested on Ubuntu 24.04 in GitHub Actions. Other distributions, macOS and ARM are untested.
 - In one internal test run an HTML report was missing in picture mode. The cause is unknown. It did not come back in 13 repeated trials.
 - One test prints a NumPy `RuntimeWarning` while it feeds extreme values to the renderer. It is expected.

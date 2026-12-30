@@ -1,6 +1,6 @@
 # User guide
 
-> 0.9.0a1 · alpha · tested on Windows x64 with CPython 3.14. Linux commands were only tried in an emulator.
+> 0.9.0a1 · alpha · tested on Windows x64 with CPython 3.14. On Linux it was tested on Ubuntu 24.04 in GitHub Actions.
 
 [한국어 설명서](USER_GUIDE_KO.md)
 

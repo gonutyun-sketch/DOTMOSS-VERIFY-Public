@@ -1,13 +1,13 @@
 # 사용자 설명서
 
-> 0.9.0a1 · 알파 · Windows x64와 CPython 3.14에서 시험했다. Linux 명령은 에뮬레이터에서만 확인했다.
+> 0.9.0a1 · 알파 · Windows x64와 CPython 3.14에서 시험했다. Linux는 GitHub Actions의 Ubuntu 24.04에서 시험했다.
 
 합성(렌더링) 데이터의 라벨을 검사하는 방법을 설치부터 결과 읽기까지 설명한다. 자세한 영어판은 [USER_GUIDE.md](USER_GUIDE.md), 시험 결과와 한계는 [README](../README_KO.md#지원-범위와-한계)에 있다.
 
 > **실제 센서로 찍은 데이터에는 쓰지 않는다.**
 
 ## 1. 준비물
-- Windows 10 x64 (Linux 명령은 참고용)
+- Windows 10 x64 또는 Linux x86-64 (Ubuntu 24.04에서 확인)
 - CPython 3.14 권장
 - 그래픽 카드, 관리자 권한, 컴파일러는 필요 없다
 

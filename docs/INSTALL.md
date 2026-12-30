@@ -14,7 +14,7 @@ py -3.14 -m venv .venv
 
 ## Linux x86-64
 
-Only tried in an emulator so far. 아직 에뮬레이터에서만 확인했습니다.
+Tested on Ubuntu 24.04 in GitHub Actions. GitHub Actions의 Ubuntu 24.04에서 확인했습니다.
 
 ```bash
 python3 -m venv .venv

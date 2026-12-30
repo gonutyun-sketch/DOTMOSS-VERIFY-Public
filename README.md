@@ -105,7 +105,7 @@ HOLD and REVIEW are not counted as detections. With only 24 scenes the uncertain
 | Windows 10 x64, CPython 3.14 | Tested: install, demo and full test suite |
 | Windows 10 x64, CPython 3.13 | Tested: install, demo and the test suite with the built-in backend |
 | Windows 10 x64, CPython 3.15 | Install and demo tested, not the full suite |
-| Linux x86-64 | Install and demo tested in an emulator only |
+| Ubuntu 24.04 x86-64, CPython 3.13 and 3.14 | Tested in GitHub Actions: install, demo and full test suite. Other distributions not tested |
 | macOS, ARM | Not tested |
 | Data | Rendered scenes in BOP format with the original CAD in mm |
 | Real camera data, physical accuracy, a guaranteed tolerance | **Not supported** |
