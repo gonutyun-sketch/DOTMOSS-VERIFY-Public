@@ -1,0 +1,2 @@
+# Same bytes on every system. tests/golden.jsonl is compared byte by byte.
+* text=auto eol=lf
