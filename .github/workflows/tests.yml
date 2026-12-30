@@ -1,0 +1,52 @@
+name: tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  core:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}, ${{ matrix.backend }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04]
+        python: ["3.13", "3.14"]
+        backend: [cpu, embree]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: "1"
+      BACKEND: ${{ matrix.backend }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      # The original BOP files, only to compare the excerpt in src/dotmoss_verify/reference with them.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: thodan/bop_toolkit
+          ref: de5451f78c675ac0aaaf4e9e3852e479aa0963fc
+          path: .upstream/bop_toolkit
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install "${{ matrix.backend == 'embree' && '.[embree]' || '.' }}"
+      - name: Check dependencies
+        run: python -m pip check
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+        env:
+          BOP_SOURCE: ${{ github.workspace }}/.upstream/bop_toolkit/bop_toolkit_lib
+      - name: Demo
+        run: python demo/quickstart.py demo-out --backend ${{ matrix.backend }}
+      - name: Example
+        run: python examples/minimal_inspect.py example-out
+      - name: Build the wheel
+        run: python -m pip wheel --no-deps -w dist .

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dotmoss-verify"
+version = "0.9.0a1"
+description = "Checks labels, masks, depth and CAD of synthetic BOP scenes against each other (research alpha)"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [{name = "Dotmoss"}]
+license = "Apache-2.0 AND MIT"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "LICENSES/MIT-bop_toolkit.txt"]
+keywords = ["bop", "synthetic data", "6d pose", "dataset validation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Private :: Do Not Upload",  # blocks an accidental PyPI upload, remove only with a release approval
+]
+dependencies = ["numpy>=2.3.4,<3","Pillow>=13,<14"]
+
+[project.optional-dependencies]
+embree = ["embreex>=4.4.0.post1,<5"]
+
+[project.scripts]
+dotmoss-verify = "dotmoss_verify.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"dotmoss_verify.hybrid" = ["limits.json"]

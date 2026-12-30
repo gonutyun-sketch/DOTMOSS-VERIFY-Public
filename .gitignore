@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+wheelhouse/
+*.whl
+.venv/
+venv/
+.coverage
+.pytest_cache/
+
+# Results of the demo and of checks
+/demo-out*/
+/checked*/
+/paired*/
+/result-*/
+/unfinished/
+
+# Data sets, CAD and archives do not belong in this repository
+*.ply
+*.obj
+*.stl
+*.step
+*.zip
+*.7z
+*.tar
+*.gz
+
+# Logs, secrets and local settings
+*.log
+.env
+.env.*
+*.pem
+*.key
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Folders named in the examples
+/example-out*/
+/bench-out*/
+/time-*/
+/.upstream/

@@ -1,0 +1,71 @@
+name: Test report
+description: Results on your own synthetic data
+title: "[Test] "
+labels: ["external-test"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing. See docs/EXTERNAL_TESTING.md for the steps. Partial results help too. 한국어로 작성해도 됩니다.
+        This issue is public. Leave out private names, data, images and CAD.
+  - type: textarea
+    id: env
+    attributes:
+      label: Output of `dotmoss-verify env`
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installation and demo
+      options:
+        - Both worked at the first try
+        - Worked after some trouble (please describe below)
+        - Did not work
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data
+      description: Generator and version, number of scenes, images and objects, image size, convention and how you chose it.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: Data you trust
+      description: Number of objects checked, and how many got PASS, HOLD, REVIEW and REJECT. How many REJECT were false alarms?
+  - type: textarea
+    id: planted
+    attributes:
+      label: Errors you planted
+      description: For each kind, how many you planted and how many got REJECT on the right object. Please include the missed ones.
+      value: |
+        | Error | Planted | REJECT | HOLD | REVIEW | PASS |
+        |---|---:|---:|---:|---:|---:|
+        |  |  |  |  |  |  |
+  - type: textarea
+    id: speed
+    attributes:
+      label: Speed (optional)
+      description: Median time per scene, processor, backend.
+  - type: textarea
+    id: usability
+    attributes:
+      label: What was unclear or missing? Did it find an error you did not know about?
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Did you take part in the development?
+      options: ["No", "Yes"]
+    validations:
+      required: true
+  - type: dropdown
+    id: quote
+    attributes:
+      label: May these numbers be quoted in a summary?
+      options: ["Yes, with my GitHub name", "Yes, without my name", "No"]
+    validations:
+      required: true

@@ -1,0 +1,54 @@
+name: Wrong decision
+description: False alarm on correct data, or an error that was missed
+title: "[Decision] "
+labels: ["wrong-decision"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Leave out private names, data, images and CAD. 한국어로 작성해도 됩니다.
+        Only rendered (synthetic) data is supported. Please do not report results on real camera images.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - False alarm (REJECT on a correct label)
+        - Missed error (PASS on a wrong label)
+        - HOLD or REVIEW that I do not understand
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Output of `dotmoss-verify env`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data
+      description: Generator and version, image size, objects per image, CAD faces and size in mm. Was the CAD exactly the one that was rendered?
+    validations:
+      required: true
+  - type: input
+    id: convention
+    attributes:
+      label: Convention, and how you chose it
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Incident or object entry
+      description: The part of summary.txt or report.json for this object.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: truth
+    attributes:
+      label: What is actually true, and how did you check it?
+    validations:
+      required: true

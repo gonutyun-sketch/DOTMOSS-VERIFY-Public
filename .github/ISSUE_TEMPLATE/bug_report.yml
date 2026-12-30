@@ -1,0 +1,42 @@
+name: Bug report
+description: Crash, failed installation, wrong or unclear message
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Leave out private names, data, images and CAD. 한국어로 작성해도 됩니다.
+  - type: textarea
+    id: env
+    attributes:
+      label: Output of `dotmoss-verify env`
+      description: If the installation failed, give your operating system, Python version and the pip message instead.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: dotmoss-verify inspect scene --models models --convention minus-half-5mm --out result
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Full message and exit code
+      render: text
+  - type: dropdown
+    id: demo
+    attributes:
+      label: Does the demo end with "all as expected"?
+      options: ["Yes", "No", "Not tried"]
+    validations:
+      required: true

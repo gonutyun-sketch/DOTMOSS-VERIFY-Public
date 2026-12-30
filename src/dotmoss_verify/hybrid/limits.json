@@ -1,0 +1,29 @@
+{
+ "rule": "refit_gain and refit_z: 1.5 x the largest value on correct 8.0 development data. both_score: 1.5 x the largest value where the checked CAD is the CAD of the picture, which is 1.05 x the largest value where it is a reduced copy. depth_score and joint_score: 3.29, unchanged from 8.0 (the 8.0 file named 4.2 here by mistake). few_z: 1.5 x the largest value on correct 8.1-A development data. through_share and ghost_share: 0 on correct development data, the limits are margins set by hand. rule_shift has its own rule in engine.depth_rule. Others: unchanged from 3.3 and 4.1.",
+ "limits": {
+  "depth_score": 3.29,
+  "both_score": 3.1,
+  "pose_mm": 0.91003,
+  "depth_mm": 2.41358,
+  "depth_p90_mm": 5.85346,
+  "contour_px": 1.28274,
+  "iou": 0.89431,
+  "outline_left": 0.42978,
+  "outline_shift_px": 0.47827,
+  "visible_iou": 0.39665,
+  "visible_unexplained": 0.01574,
+  "visible_edge_px": 0.40909,
+  "refit_gain": 0.31,
+  "rule_gain": 0.5,
+  "refit_z": 2.33,
+  "joint_score": 3.29,
+  "through_share": 0.02,
+  "ghost_share": 0.7,
+  "few_z": 3.3
+ },
+ "uncertain_mask": {
+  "both_score": 4.21,
+  "outline_shift_px": 0.743,
+  "refit_gain": 1.7
+ }
+}
